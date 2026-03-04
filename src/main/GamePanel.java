@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -177,23 +176,22 @@ public class GamePanel extends JPanel implements Runnable {
 	}
 
 	public void setFullScreen() {
-		// Get screen size from local device
+		// Use maximized window approach instead of exclusive fullscreen
+		// (GraphicsDevice.setFullScreenWindow() is broken on macOS)
 		GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-		GraphicsDevice gd = ge.getDefaultScreenDevice();
 
 		if (fullScreenOn) {
-			gd.setFullScreenWindow(Main.window);
+			java.awt.Rectangle screenBounds = ge.getDefaultScreenDevice().getDefaultConfiguration().getBounds();
+			Main.window.setSize(screenBounds.width, screenBounds.height);
+			Main.window.setLocation(screenBounds.x, screenBounds.y);
 		} else {
-			// Otherwise, stay windowed
-			gd.setFullScreenWindow(null);
-			Main.window.setSize(screenWidth, screenHeight); // Restore to windowed size
+			Main.window.setSize(screenWidth, screenHeight);
 			Main.window.setLocationRelativeTo(null);
 		}
 
 		// Update actual width/height based on result
 		screenWidth2 = Main.window.getWidth();
 		screenHeight2 = Main.window.getHeight();
-
 	}
 
 	public void startGameThread() {
@@ -429,11 +427,16 @@ public class GamePanel extends JPanel implements Runnable {
 		}
 	}
 
-	public void drawToScreen() {
+	@Override
+	public void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		if (tempScreen != null) {
+			g.drawImage(tempScreen, 0, 0, screenWidth2, screenHeight2, null);
+		}
+	}
 
-		Graphics g = getGraphics();
-		g.drawImage(tempScreen, 0, 0, screenWidth2, screenHeight2, null);
-		g.dispose();
+	public void drawToScreen() {
+		repaint(); // triggers paintComponent() safely on macOS
 	}
 
 	// for background music

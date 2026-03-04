@@ -2,9 +2,14 @@ package main;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class Config implements Configurable {
 
@@ -14,17 +19,32 @@ public class Config implements Configurable {
 		this.gp = gp;
 	}
 
+	/**
+	 * Gets a reliable config file path that works on all OSes.
+	 * On macOS, the working directory may not be where the JAR is located.
+	 */
+	private String getConfigPath() {
+		try {
+			// Try to get the path relative to the JAR/class location
+			Path jarDir = Paths.get(
+					getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).getParent();
+			return jarDir.resolve("config.txt").toString();
+		} catch (Exception e) {
+			// Fallback to current directory
+			return "config.txt";
+		}
+	}
+
 	public void saveConfig() {
 
 		try {
 
-			BufferedWriter bw = new BufferedWriter(new FileWriter("config.txt"));
+			BufferedWriter bw = new BufferedWriter(new FileWriter(getConfigPath()));
 
 			// FULL SCREEN
-			if (gp.fullScreenOn == true) {
+			if (gp.fullScreenOn) {
 				bw.write("On");
-			}
-			if (gp.fullScreenOn == false) {
+			} else {
 				bw.write("Off");
 			}
 			bw.newLine();
@@ -48,31 +68,50 @@ public class Config implements Configurable {
 	public void loadConfig() {
 
 		try {
+			File configFile = new File(getConfigPath());
+			BufferedReader br;
 
-			BufferedReader br = new BufferedReader(new FileReader("config.txt"));
+			if (configFile.exists()) {
+				br = new BufferedReader(new FileReader(configFile));
+			} else {
+				// Fallback: try loading from classpath
+				InputStream is = getClass().getResourceAsStream("/config.txt");
+				if (is == null) {
+					// No config found, use defaults
+					gp.fullScreenOn = false;
+					gp.music.volumeScale = 3;
+					gp.se.volumeScale = 3;
+					return;
+				}
+				br = new BufferedReader(new InputStreamReader(is));
+			}
 
 			String s = br.readLine();
 
 			// FULL SCREEN
-			if (s.equals("On")) {
+			if (s != null && s.equals("On")) {
 				gp.fullScreenOn = true;
-			}
-			if (s.equals("Off")) {
+			} else {
 				gp.fullScreenOn = false;
 			}
 
 			// MUSIC VOLUME
 			s = br.readLine();
-			gp.music.volumeScale = Integer.parseInt(s);
+			if (s != null)
+				gp.music.volumeScale = Integer.parseInt(s.trim());
 
 			// SE VOLUME
 			s = br.readLine();
-			gp.se.volumeScale = Integer.parseInt(s);
+			if (s != null)
+				gp.se.volumeScale = Integer.parseInt(s.trim());
 
 			br.close();
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			// Config load failed — use safe defaults
+			gp.fullScreenOn = false;
+			gp.music.volumeScale = 3;
+			gp.se.volumeScale = 3;
 		}
 
 	}
