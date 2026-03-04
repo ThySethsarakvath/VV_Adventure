@@ -297,7 +297,7 @@ public class UI {
 
 	public void drawPlayerlife() {
 
-//		gp.player.life = 3;
+		// gp.player.life = 3;
 		int x = gp.tileSize / 2;
 		int y = gp.tileSize / 2;
 
@@ -319,7 +319,7 @@ public class UI {
 			g2.drawImage(half_heart, x, y, null);
 			i++;
 			if (i < gp.player.life) {
-				g2.drawImage(full_heart, x,y, null);
+				g2.drawImage(full_heart, x, y, null);
 			}
 			i++;
 			x += gp.tileSize;
@@ -339,7 +339,8 @@ public class UI {
 	}
 
 	public void drawDialogueScreen() {
-		if (currentDialogue == null) return;
+		if (currentDialogue == null)
+			return;
 		// WINDOW
 		int boxX = gp.tileSize * 2;
 		int boxY = (gp.tileSize * 8);
@@ -402,21 +403,21 @@ public class UI {
 		g2.drawImage(dialogueBoxImage, frameX, frameY, frameWidth, frameHeight, null);
 
 		// DEFAULT DIALOGUE
-//		drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+		// drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
 		switch (subState) {
-		case 0:
-			options_top(frameX, frameY);
-			break;
-		case 1:
-			options_fullScreenNotification(frameX, frameY);
-			break;
-		case 2:
-			options_control(frameX, frameY);
-			break;
-		case 3:
-			options_endGameConfirmation(frameX, frameY);
-			break;
+			case 0:
+				options_top(frameX, frameY);
+				break;
+			case 1:
+				options_fullScreenNotification(frameX, frameY);
+				break;
+			case 2:
+				options_control(frameX, frameY);
+				break;
+			case 3:
+				options_endGameConfirmation(frameX, frameY);
+				break;
 		}
 
 		gp.keyH.enterPressed = false;
@@ -502,7 +503,7 @@ public class UI {
 		// FULL SCREEN CHECK BOX
 		textX = (int) (frameX + gp.tileSize * 4.5);
 		textY = (frameY + gp.tileSize * 3) + 5;
-//		g2.drawRect(textX, textY, 24, 24);
+		// g2.drawRect(textX, textY, 24, 24);
 		g2.drawImage(checkBoxImage, textX, textY, 24, 30, null);
 		if (gp.fullScreenOn == true) {
 			g2.drawImage(checkmarkImage, textX, textY, 24, 24, null);
@@ -691,17 +692,17 @@ public class UI {
 
 			// Equip cursor
 			// In drawInventory method, update the equipment highlighting:
-			if (entity.inventory.get(i) == entity.currentWeapon || 
-			    entity.inventory.get(i) == entity.currentShield || 
-			    entity.inventory.get(i) == entity.currentBall || 
-			    entity.inventory.get(i) == entity.currentLight) {
-			    
-			    // Only highlight if the equipment is actually equipped (not null)
-			    if (entity.currentWeapon != null || entity.currentShield != null || 
-			        entity.currentBall != null || entity.currentLight != null) {
-			        g2.setColor(new Color(75, 46, 25));
-			        g2.fillRoundRect(slotX, slotY, gp.tileSize, gp.tileSize, 10, 10);
-			    }
+			if (entity.inventory.get(i) == entity.currentWeapon ||
+					entity.inventory.get(i) == entity.currentShield ||
+					entity.inventory.get(i) == entity.currentBall ||
+					entity.inventory.get(i) == entity.currentLight) {
+
+				// Only highlight if the equipment is actually equipped (not null)
+				if (entity.currentWeapon != null || entity.currentShield != null ||
+						entity.currentBall != null || entity.currentLight != null) {
+					g2.setColor(new Color(75, 46, 25));
+					g2.fillRoundRect(slotX, slotY, gp.tileSize, gp.tileSize, 10, 10);
+				}
 			}
 			g2.drawImage(entity.inventory.get(i).down1, slotX, slotY, null);
 
@@ -792,17 +793,17 @@ public class UI {
 	public void drawTradeScreen() {
 
 		switch (subState) {
-		case 0:
-			tradeSelection();
-			break;
-		case 1:
-			tradeBuy();
-			break;
-		case 2:
-			tradeSell();
-			break;
+			case 0:
+				tradeSelection();
+				break;
+			case 1:
+				tradeBuy();
+				break;
+			case 2:
+				tradeSell();
+				break;
 		}
-//		gp.keyH.enterPressed = false;
+		// gp.keyH.enterPressed = false;
 	}
 
 	public void tradeSelection() {
@@ -1113,48 +1114,48 @@ public class UI {
 	}
 
 	public void drawMonsterLife() {
-	    // Monster HP bar
-	    for(int i = 0; i < gp.monster[1].length; i++) {
-	        Entity monster = gp.monster[gp.currentMap][i];
-	        if(monster != null && monster.inCamera()) {
-	            
-	            // BOSS health bar - check this FIRST
-	            if(monster.boss == true) {
-	                double oneScale = (double) gp.tileSize * 8 / monster.maxLife;
-	                double hpBarValue = oneScale * monster.life;
-	                
-	                int x = gp.screenWidth/2 - gp.tileSize*4;
-	                int y = gp.tileSize*10;
+		// Monster HP bar
+		for (int i = 0; i < gp.monster[1].length; i++) {
+			Entity monster = gp.monster[gp.currentMap][i];
+			if (monster != null && monster.inCamera()) {
 
-	                g2.setColor(new Color(35, 35, 35));
-	                g2.fillRect(x - 1, y - 1, gp.tileSize*8 + 2, 22);
+				// BOSS health bar - check this FIRST
+				if (monster.boss == true) {
+					double oneScale = (double) gp.tileSize * 8 / monster.maxLife;
+					double hpBarValue = oneScale * monster.life;
 
-	                g2.setColor(new Color(255, 0, 0));
-	                g2.fillRect(x, y, (int) hpBarValue, 20);
-	                
-	                g2.setFont(g2.getFont().deriveFont(Font.BOLD, 24f));
-	                g2.setColor(Color.white);
-	                g2.drawString(monster.name, x+4, y-10);
-	            }
-	            // REGULAR monster health bar - only for non-boss monsters
-	            else if (monster.hpBarOn == true) {
-	                double oneScale = (double) gp.tileSize / monster.maxLife;
-	                double hpBarValue = oneScale * monster.life;
+					int x = gp.screenWidth / 2 - gp.tileSize * 4;
+					int y = gp.tileSize * 10;
 
-	                g2.setColor(new Color(35, 35, 35));
-	                g2.fillRect(monster.getScreenX() - 1, monster.getScreenY() - 16, gp.tileSize, 10);
+					g2.setColor(new Color(35, 35, 35));
+					g2.fillRect(x - 1, y - 1, gp.tileSize * 8 + 2, 22);
 
-	                g2.setColor(new Color(255, 0, 0));
-	                g2.fillRect(monster.getScreenX(), monster.getScreenY() - 15, (int) hpBarValue, 10);
+					g2.setColor(new Color(255, 0, 0));
+					g2.fillRect(x, y, (int) hpBarValue, 20);
 
-	                monster.hpBarCounter++;
+					g2.setFont(g2.getFont().deriveFont(Font.BOLD, 24f));
+					g2.setColor(Color.white);
+					g2.drawString(monster.name, x + 4, y - 10);
+				}
+				// REGULAR monster health bar - only for non-boss monsters
+				else if (monster.hpBarOn == true) {
+					double oneScale = (double) gp.tileSize / monster.maxLife;
+					double hpBarValue = oneScale * monster.life;
 
-	                if (monster.hpBarCounter > 600) {
-	                    monster.hpBarCounter = 0;
-	                    monster.hpBarOn = false;
-	                }
-	            }
-	        }
-	    }
+					g2.setColor(new Color(35, 35, 35));
+					g2.fillRect(monster.getScreenX() - 1, monster.getScreenY() - 16, gp.tileSize, 10);
+
+					g2.setColor(new Color(255, 0, 0));
+					g2.fillRect(monster.getScreenX(), monster.getScreenY() - 15, (int) hpBarValue, 10);
+
+					monster.hpBarCounter++;
+
+					if (monster.hpBarCounter > 600) {
+						monster.hpBarCounter = 0;
+						monster.hpBarOn = false;
+					}
+				}
+			}
+		}
 	}
 }

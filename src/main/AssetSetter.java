@@ -80,7 +80,7 @@ public class AssetSetter {
 		gp.obj[mapNum][i].worldX = 150 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 117 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_DungeonDoor(gp);
 		gp.obj[mapNum][i].worldX = 89 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 101 * gp.tileSize;
@@ -90,42 +90,42 @@ public class AssetSetter {
 		gp.obj[mapNum][i].worldX = 55 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 55 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_healingP(gp));
 		gp.obj[mapNum][i].worldX = 37 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 52 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Icekey(gp));
 		gp.obj[mapNum][i].worldX = 83 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 51 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Tent(gp));
 		gp.obj[mapNum][i].worldX = 90 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 65 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Emerald(gp));
 		gp.obj[mapNum][i].worldX = 134 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 70 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Emerald(gp));
 		gp.obj[mapNum][i].worldX = 128 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 94 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Tent(gp));
 		gp.obj[mapNum][i].worldX = 128 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 95 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Emerald(gp));
 		gp.obj[mapNum][i].worldX = 119 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 117 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Tent(gp));
 		gp.obj[mapNum][i].worldX = 128 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 95 * gp.tileSize;
@@ -144,7 +144,7 @@ public class AssetSetter {
 		gp.obj[mapNum][i].worldX = 14 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 50 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Shield(gp);
 		gp.obj[mapNum][i].worldX = 83 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 83 * gp.tileSize;
@@ -170,7 +170,7 @@ public class AssetSetter {
 		gp.obj[mapNum][i].worldX = 13 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 97 * gp.tileSize;
 		i++;
-		
+
 		gp.obj[mapNum][i] = new OBJ_Chest(gp, new OBJ_Firecharge(gp));
 		gp.obj[mapNum][i].worldX = 13 * gp.tileSize;
 		gp.obj[mapNum][i].worldY = 85 * gp.tileSize;
@@ -209,7 +209,7 @@ public class AssetSetter {
 		gp.monster[mapNum][i].worldX = gp.tileSize * 47;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 51;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 50;
@@ -219,62 +219,62 @@ public class AssetSetter {
 		gp.monster[mapNum][i].worldX = gp.tileSize * 45;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 133;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 56;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 131;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 52;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 130;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 52;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 135;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 84;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 54;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 81;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 55;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 80;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 55;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 84;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 55;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 85;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 57;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 137;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 52;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 142;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 145;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 46;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Zombie(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 143;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 42;
@@ -298,22 +298,22 @@ public class AssetSetter {
 		gp.monster[mapNum][i].worldX = gp.tileSize * 55;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 50;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 22;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 50;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 17;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 18;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 48;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 23;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
@@ -334,17 +334,17 @@ public class AssetSetter {
 		gp.monster[mapNum][i].worldX = gp.tileSize * 70;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton_Wither(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 76;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 49;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton_Wither(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 76;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 51;
 		i++;
-		
+
 		gp.monster[mapNum][i] = new Skeleton_Wither(gp);
 		gp.monster[mapNum][i].worldX = gp.tileSize * 73;
 		gp.monster[mapNum][i].worldY = gp.tileSize * 50;
@@ -352,25 +352,24 @@ public class AssetSetter {
 
 		mapNum = 4;
 		i = 0;
-		
+
 		if (!Progress.GolemDefeated) {
 			gp.monster[mapNum][i] = new Ice_Golem(gp);
 			gp.monster[mapNum][i].worldX = gp.tileSize * 36;
 			gp.monster[mapNum][i].worldY = gp.tileSize * 60;
 			i++;
 		}
-		
-		
+
 		for (int map = 0; map < gp.maxMap; map++) {
-	        for (int j = 0; j < gp.monster[map].length; j++) {
-	            if (gp.monster[map][j] != null && 
-	                gp.monster[map][j].name.equals(Ice_Golem.monName)) {
-	                
-	                Ice_Golem golem = (Ice_Golem) gp.monster[map][j];
-	                golem.resetBoss();
-	            }
-	        }
-	    }	
+			for (int j = 0; j < gp.monster[map].length; j++) {
+				if (gp.monster[map][j] != null &&
+						gp.monster[map][j].name.equals(Ice_Golem.monName)) {
+
+					Ice_Golem golem = (Ice_Golem) gp.monster[map][j];
+					golem.resetBoss();
+				}
+			}
+		}
 	}
 
 	public void setInteractiveTile() {
@@ -604,7 +603,7 @@ public class AssetSetter {
 		i++;
 		gp.iTile[mapNum][i] = new IT_DryTree(gp, 119, 120);
 		i++;
-		
+
 	}
 
 }

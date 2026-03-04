@@ -38,7 +38,7 @@ public class GamePanel extends JPanel implements Runnable {
 
 	// WORLD SETTINGS
 	public int maxWorldCol;
-	public int maxWorldRow ;
+	public int maxWorldRow;
 
 	public final int maxMap = 10;
 	public int currentMap = 0;
@@ -85,7 +85,7 @@ public class GamePanel extends JPanel implements Runnable {
 	public ArrayList<Entity> particleList = new ArrayList<>();
 	// This list store player npc obj
 	ArrayList<Entity> entityList = new ArrayList<>();
-	
+
 	public ArrayList<SnowParticle> snowParticles = new ArrayList<>();
 	private final int MAX_SNOW_PARTICLES = 200;
 	private boolean snowEffectActive = false;
@@ -105,7 +105,7 @@ public class GamePanel extends JPanel implements Runnable {
 	public final int mapState = 10;
 	public final int cutscenceState = 11;
 	public boolean bossBattleOn = false;
-	
+
 	// AREA
 	public int currentArea;
 	public int nextArea;
@@ -149,7 +149,7 @@ public class GamePanel extends JPanel implements Runnable {
 		player.restoreLife();
 		aSetter.setNpc();
 		aSetter.setMonster();
-		
+
 		removeBossDoor();
 		currentArea = outside;
 		nextArea = outside;
@@ -162,7 +162,7 @@ public class GamePanel extends JPanel implements Runnable {
 		removeTempEntity();
 		removeBossDoor();
 		bossBattleOn = false;
-		currentMap =0;
+		currentMap = 0;
 		player.setDefaultValues();
 		player.setDefaultPositions();
 		player.restoreLife();
@@ -170,7 +170,7 @@ public class GamePanel extends JPanel implements Runnable {
 		aSetter.setNpc();
 		aSetter.setMonster();
 		aSetter.setInteractiveTile();
-		
+
 		Progress.GolemDefeated = false;
 		stopMusic();
 		playMusic(0);
@@ -221,7 +221,7 @@ public class GamePanel extends JPanel implements Runnable {
 
 			if (delta >= 1) {
 				update();
-//				repaint();
+				// repaint();
 				drawToTempScreen();
 				drawToScreen();
 				try {
@@ -232,61 +232,62 @@ public class GamePanel extends JPanel implements Runnable {
 				drawCount++;
 			}
 
-			if (timer >= 1000000000) {				drawCount = 0;
+			if (timer >= 1000000000) {
+				drawCount = 0;
 				timer = 0;
 			}
 		}
 	}
 
 	public void update() {
-	    if (gameState == playState) {
-	        // Player
-	        player.update();
-	        
-	     // OBJECT - Update only portal objects (to avoid blinking other objects)
-	        for (int i = 0; i < obj[1].length; i++) {
-	            if (obj[currentMap][i] != null && obj[currentMap][i] instanceof OBJ_Portal) {
-	                obj[currentMap][i].update();  // Only portals get updated
-	            }
-	        }
-	        
-	        // Npc
-	        for (int i = 0; i < npc[1].length; i++) {
-	            if (npc[currentMap][i] != null) {
-	                npc[currentMap][i].update();
-	            }
-	        }
+		if (gameState == playState) {
+			// Player
+			player.update();
 
-	        if (monster[currentMap] != null) {
-	            for (int i = 0; i < monster[currentMap].length; i++) {
-	                if (monster[currentMap][i] != null) {
-	                    if (monster[currentMap][i].alive == true && monster[currentMap][i].die == false) {
-	                        monster[currentMap][i].update();
-	                    }
-	                    if (monster[currentMap][i].alive == false) {
-	                        // Clear pathfinding before removing
-	                        if (monster[currentMap][i].onPath) {
-	                            pFinder.clearPath();
-	                        }
-	                        monster[currentMap][i].checkDrop();
-	                        monster[currentMap][i] = null;
-	                    }
-	                }
-	            }
-	        }
+			// OBJECT - Update only portal objects (to avoid blinking other objects)
+			for (int i = 0; i < obj[1].length; i++) {
+				if (obj[currentMap][i] != null && obj[currentMap][i] instanceof OBJ_Portal) {
+					obj[currentMap][i].update(); // Only portals get updated
+				}
+			}
 
-	        // projectile
-	        for (int i = 0; i < projectile[1].length; i++) {
-	            if (projectile[currentMap][i] != null) {
-	                if (projectile[currentMap][i].alive == true) {
-	                    projectile[currentMap][i].update();
-	                }
-	                if (projectile[currentMap][i].alive == false) {
-	                    projectile[currentMap][i] = null;
-	                }
-	            }
-	        }
-	        
+			// Npc
+			for (int i = 0; i < npc[1].length; i++) {
+				if (npc[currentMap][i] != null) {
+					npc[currentMap][i].update();
+				}
+			}
+
+			if (monster[currentMap] != null) {
+				for (int i = 0; i < monster[currentMap].length; i++) {
+					if (monster[currentMap][i] != null) {
+						if (monster[currentMap][i].alive == true && monster[currentMap][i].die == false) {
+							monster[currentMap][i].update();
+						}
+						if (monster[currentMap][i].alive == false) {
+							// Clear pathfinding before removing
+							if (monster[currentMap][i].onPath) {
+								pFinder.clearPath();
+							}
+							monster[currentMap][i].checkDrop();
+							monster[currentMap][i] = null;
+						}
+					}
+				}
+			}
+
+			// projectile
+			for (int i = 0; i < projectile[1].length; i++) {
+				if (projectile[currentMap][i] != null) {
+					if (projectile[currentMap][i].alive == true) {
+						projectile[currentMap][i].update();
+					}
+					if (projectile[currentMap][i].alive == false) {
+						projectile[currentMap][i] = null;
+					}
+				}
+			}
+
 			// Particle Improvement
 			for (int i = particleList.size() - 1; i >= 0; i--) {
 				Entity particle = particleList.get(i);
@@ -299,12 +300,12 @@ public class GamePanel extends JPanel implements Runnable {
 				}
 			}
 
-	        for (int i = 0; i < iTile[1].length; i++) {
-	            if (iTile[currentMap][i] != null) {
-	                iTile[currentMap][i].update();
-	            }
-	        }
-	        
+			for (int i = 0; i < iTile[1].length; i++) {
+				if (iTile[currentMap][i] != null) {
+					iTile[currentMap][i].update();
+				}
+			}
+
 			// SNOW PARTICLES Improvement
 			if (snowEffectActive && currentMap == 2) { // Map 2 is the frozen map
 				for (int i = snowParticles.size() - 1; i >= 0; i--) {
@@ -313,95 +314,95 @@ public class GamePanel extends JPanel implements Runnable {
 						sp.update();
 					}
 				}
-	            
-	            // Add new particles occasionally
-	            if (snowParticles.size() < MAX_SNOW_PARTICLES && random.nextInt(100) < 10) {
-	                snowParticles.add(new SnowParticle(this));
-	            }
-	        }
-	        
-	        eManager.update();
-	    }
 
-	    if (gameState == pauseState) {
-	        // Pause state logic
-	    }
-	    if(gameState == cutscenceState) {
-//	    	csManager.u
-	    }
+				// Add new particles occasionally
+				if (snowParticles.size() < MAX_SNOW_PARTICLES && random.nextInt(100) < 10) {
+					snowParticles.add(new SnowParticle(this));
+				}
+			}
+
+			eManager.update();
+		}
+
+		if (gameState == pauseState) {
+			// Pause state logic
+		}
+		if (gameState == cutscenceState) {
+			// csManager.u
+		}
 	}
 
 	public void drawToTempScreen() {
-	    // TITLE SCREEN
-	    if (gameState == titleState) {
-	        ui.draw(g2);
-	    }
-	    
-	    // MAP SCREEN
-	    else if(gameState == mapState) {
-	    	map.drawFullMapScreen(g2);
-	    }
-	    
-	    // OTHERS
-	    else {
-	        tileM.draw(g2); // draw the world before player !!
+		// TITLE SCREEN
+		if (gameState == titleState) {
+			ui.draw(g2);
+		}
 
-	        // Draw INTERACTIVE TILE
-	        for (int i = 0; i < iTile[1].length; i++) {
-	            if (iTile[currentMap][i] != null) {
-	                iTile[currentMap][i].draw(g2);
-	            }
-	        }
-	        
-	        // Draw OBJECTS - Draw FIRST (always behind entities)
-	        for (int i = 0; i < obj[1].length; i++) {
-	            if (obj[currentMap][i] != null) {
-	                obj[currentMap][i].draw(g2); // Draw objects directly here
-	            }
-	        }
+		// MAP SCREEN
+		else if (gameState == mapState) {
+			map.drawFullMapScreen(g2);
+		}
 
-	        // Now add ONLY entities (player, NPCs, monsters) to the list for sorting
+		// OTHERS
+		else {
+			tileM.draw(g2); // draw the world before player !!
+
+			// Draw INTERACTIVE TILE
+			for (int i = 0; i < iTile[1].length; i++) {
+				if (iTile[currentMap][i] != null) {
+					iTile[currentMap][i].draw(g2);
+				}
+			}
+
+			// Draw OBJECTS - Draw FIRST (always behind entities)
+			for (int i = 0; i < obj[1].length; i++) {
+				if (obj[currentMap][i] != null) {
+					obj[currentMap][i].draw(g2); // Draw objects directly here
+				}
+			}
+
+			// Now add ONLY entities (player, NPCs, monsters) to the list for sorting
 			entityList.clear(); // Clear the list before adding entities
-	        entityList.add(player);
+			entityList.add(player);
 
-	        // NPC
-	        for (int i = 0; i < npc[1].length; i++) {
-	            if (npc[currentMap][i] != null) {
-	                entityList.add(npc[currentMap][i]);
-	            }
-	        }
+			// NPC
+			for (int i = 0; i < npc[1].length; i++) {
+				if (npc[currentMap][i] != null) {
+					entityList.add(npc[currentMap][i]);
+				}
+			}
 
-	        // MONSTER
-	        for (int i = 0; i < monster[1].length; i++) {
-	            if (monster[currentMap][i] != null) {
-	                entityList.add(monster[currentMap][i]);
-	            }
-	        }
+			// MONSTER
+			for (int i = 0; i < monster[1].length; i++) {
+				if (monster[currentMap][i] != null) {
+					entityList.add(monster[currentMap][i]);
+				}
+			}
 
 			// PROJECTILES
-	        for (int i = 0; i < projectile[1].length; i++) {
-	            if (projectile[currentMap][i] != null) {
-	                entityList.add(projectile[currentMap][i]);
-	            }
-	        }
+			for (int i = 0; i < projectile[1].length; i++) {
+				if (projectile[currentMap][i] != null) {
+					entityList.add(projectile[currentMap][i]);
+				}
+			}
 
 			// PARTICLES
-	        for (int i = 0; i < particleList.size(); i++) {
-	            if (particleList.get(i) != null) {
-	                entityList.add(particleList.get(i));
-	            }
-	        }
+			for (int i = 0; i < particleList.size(); i++) {
+				if (particleList.get(i) != null) {
+					entityList.add(particleList.get(i));
+				}
+			}
 
-	        // Sort the entity to check their coordinate
-	        Collections.sort(entityList, new Comparator<Entity>() {
-	            @Override
-	            public int compare(Entity e1, Entity e2) {
-	                int result = Integer.compare(e1.worldY, e2.worldY);
-	                return result;
-	            }
-	        });
-	        
-			for(Entity entity : entityList) {
+			// Sort the entity to check their coordinate
+			Collections.sort(entityList, new Comparator<Entity>() {
+				@Override
+				public int compare(Entity e1, Entity e2) {
+					int result = Integer.compare(e1.worldY, e2.worldY);
+					return result;
+				}
+			});
+
+			for (Entity entity : entityList) {
 				entity.draw(g2);
 			}
 			// SNOW PARTICLES Improvement
@@ -413,19 +414,19 @@ public class GamePanel extends JPanel implements Runnable {
 					}
 				}
 			}
-	        
-	        // ENVIRONMENT
-	        eManager.draw(g2);
-	        
-	        // MINI MAP
-	        map.drawMiniMap(g2);
-	        
-	        // cut scence
-	        csManager.draw(g2);
 
-	        // UI
-	        ui.draw(g2);
-	    }
+			// ENVIRONMENT
+			eManager.draw(g2);
+
+			// MINI MAP
+			map.drawMiniMap(g2);
+
+			// cut scence
+			csManager.draw(g2);
+
+			// UI
+			ui.draw(g2);
+		}
 	}
 
 	public void drawToScreen() {
@@ -454,62 +455,60 @@ public class GamePanel extends JPanel implements Runnable {
 		se.setFile(i);
 		se.play();
 	}
-	
+
 	public void startSnowEffect() {
-	    snowEffectActive = true;
-	    snowParticles.clear();
-	    // Pre-populate with some particles
-	    for (int i = 0; i < MAX_SNOW_PARTICLES / 2; i++) {
-	        snowParticles.add(new SnowParticle(this));
-	    }
+		snowEffectActive = true;
+		snowParticles.clear();
+		// Pre-populate with some particles
+		for (int i = 0; i < MAX_SNOW_PARTICLES / 2; i++) {
+			snowParticles.add(new SnowParticle(this));
+		}
 	}
 
 	public void stopSnowEffect() {
-	    snowEffectActive = false;
-	    snowParticles.clear();
+		snowEffectActive = false;
+		snowParticles.clear();
 	}
-	
+
 	public void changeArea() {
-	    if(nextArea != currentArea) {
-	        stopMusic();
-	        
-	        // FIX: Only play music if NOT in boss battle
-	        if(!bossBattleOn) {
-	            if(nextArea == outside) {
-	                playMusic(0); // Overworld music
-	            }
-	            else if(nextArea == indoor) {
-	                // Indoor music
-	                // playMusic(x);
-	            }
-	            else if(nextArea == dungeon) {
-	                playMusic(27); // Dungeon music
-	            }
-	        }
-	        // If in boss battle, the boss fight music should continue playing
-	    }
-	    currentArea = nextArea;
-	    aSetter.setMonster();
+		if (nextArea != currentArea) {
+			stopMusic();
+
+			// FIX: Only play music if NOT in boss battle
+			if (!bossBattleOn) {
+				if (nextArea == outside) {
+					playMusic(0); // Overworld music
+				} else if (nextArea == indoor) {
+					// Indoor music
+					// playMusic(x);
+				} else if (nextArea == dungeon) {
+					playMusic(27); // Dungeon music
+				}
+			}
+			// If in boss battle, the boss fight music should continue playing
+		}
+		currentArea = nextArea;
+		aSetter.setMonster();
 	}
-	
+
 	public void removeTempEntity() {
-		
-		for(int mapNum = 0; mapNum < maxMap;mapNum++) {
-			for(int i =0; i<obj[1].length;i++) {
-				if(obj[mapNum][i] != null && obj[mapNum][i].temp == true) {
+
+		for (int mapNum = 0; mapNum < maxMap; mapNum++) {
+			for (int i = 0; i < obj[1].length; i++) {
+				if (obj[mapNum][i] != null && obj[mapNum][i].temp == true) {
 					obj[mapNum][i] = null;
 				}
 			}
 		}
 	}
-	
+
 	public void removeBossDoor() {
-	    for (int mapNum = 0; mapNum < maxMap; mapNum++) {
-	        for (int i = 0; i < obj[1].length; i++) {
-	            if (obj[mapNum][i] != null && obj[mapNum][i].temp == true) {
-	                obj[mapNum][i] = null;
-	            }
-	        }
-	    }
+		for (int mapNum = 0; mapNum < maxMap; mapNum++) {
+			for (int i = 0; i < obj[1].length; i++) {
+				if (obj[mapNum][i] != null && obj[mapNum][i].temp == true) {
+					obj[mapNum][i] = null;
+				}
+			}
+		}
 	}
 }

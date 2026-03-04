@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
 
-	public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, fPressed,jPressed,shiftPressed;
+	public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, fPressed, jPressed, shiftPressed;
 
 	GamePanel gp;
 
@@ -27,8 +27,8 @@ public class KeyHandler implements KeyListener {
 		if (gp.gameState == gp.titleState) {
 			titleState(code);
 		}
-		
-		else if(gp.gameState == gp.cutscenceState) {
+
+		else if (gp.gameState == gp.cutscenceState) {
 			cutsceneState(code);
 		}
 
@@ -60,12 +60,12 @@ public class KeyHandler implements KeyListener {
 		else if (gp.gameState == gp.gameOverState) {
 			gameOverState(code);
 		}
-		
+
 		// trade state
 		else if (gp.gameState == gp.tradeState) {
 			tradeState(code);
 		}
-		
+
 		// map state
 		else if (gp.gameState == gp.mapState) {
 			mapState(code);
@@ -133,7 +133,7 @@ public class KeyHandler implements KeyListener {
 		if (code == KeyEvent.VK_SHIFT) {
 			shiftPressed = true;
 		}
-		
+
 		if (code == KeyEvent.VK_ESCAPE) {
 			gp.gameState = gp.optionsState;
 			gp.ui.subState = 0;
@@ -141,24 +141,28 @@ public class KeyHandler implements KeyListener {
 			enterPressed = false;
 
 		}
-		
+
 		if (code == KeyEvent.VK_M) {
 			gp.gameState = gp.mapState;
 		}
-		
+
 		if (code == KeyEvent.VK_X) {
-			if(gp.map.miniMapOn == false) {
+			if (gp.map.miniMapOn == false) {
 				gp.map.miniMapOn = true;
 			} else {
 				gp.map.miniMapOn = false;
 			}
 		}
-		
+
 		// reload map for debug
 		if (code == KeyEvent.VK_R) {
-			switch(gp.currentMap) {
-			case 0: gp.tileM.loadMap("/maps/world01.txt", 0); break;
-			case 1: gp.tileM.loadMap("/maps/home.txt", 1); break;
+			switch (gp.currentMap) {
+				case 0:
+					gp.tileM.loadMap("/maps/world01.txt", 0);
+					break;
+				case 1:
+					gp.tileM.loadMap("/maps/home.txt", 1);
+					break;
 			}
 		}
 	}
@@ -167,7 +171,7 @@ public class KeyHandler implements KeyListener {
 		if (code == KeyEvent.VK_C) {
 			gp.gameState = gp.playState;
 		}
-		if(code == KeyEvent.VK_ENTER) {
+		if (code == KeyEvent.VK_ENTER) {
 			gp.player.selectItem();
 		}
 		playerInventory(code);
@@ -200,8 +204,8 @@ public class KeyHandler implements KeyListener {
 		if (code == KeyEvent.VK_ESCAPE) {
 			if (gp.gameState == gp.playState) {
 				gp.gameState = gp.optionsState;
-//		        gp.ui.subState = 0; // make sure it always starts at the top
-//		        gp.ui.commandNum = 0;
+				// gp.ui.subState = 0; // make sure it always starts at the top
+				// gp.ui.commandNum = 0;
 			}
 		}
 
@@ -211,17 +215,17 @@ public class KeyHandler implements KeyListener {
 
 		int maxCommandNum = 0;
 		switch (gp.ui.subState) {
-		case 0:
-			maxCommandNum = 5;
-			break;
-		case 3:
-			maxCommandNum = 1;
-			break;
+			case 0:
+				maxCommandNum = 5;
+				break;
+			case 3:
+				maxCommandNum = 1;
+				break;
 		}
 
 		if (code == KeyEvent.VK_W) {
 			gp.ui.commandNum--;
-//			gp.playSE(9);
+			// gp.playSE(9);
 			if (gp.ui.commandNum < 0) {
 				gp.ui.commandNum = maxCommandNum;
 			}
@@ -229,7 +233,7 @@ public class KeyHandler implements KeyListener {
 
 		if (code == KeyEvent.VK_S) {
 			gp.ui.commandNum++;
-//			gp.playSE(9);
+			// gp.playSE(9);
 			if (gp.ui.commandNum > maxCommandNum) {
 				gp.ui.commandNum = 0;
 			}
@@ -288,114 +292,112 @@ public class KeyHandler implements KeyListener {
 		}
 
 	}
-	
+
 	public void tradeState(int code) {
-		
-		if(code == KeyEvent.VK_ENTER) {
+
+		if (code == KeyEvent.VK_ENTER) {
 			enterPressed = true;
 		}
-		if(gp.ui.subState == 0) {
-			if(code == KeyEvent.VK_W) {
+		if (gp.ui.subState == 0) {
+			if (code == KeyEvent.VK_W) {
 				gp.ui.commandNum--;
-				if(gp.ui.commandNum <0) {
+				if (gp.ui.commandNum < 0) {
 					gp.ui.commandNum = 2;
 				}
 				gp.playSE(7);
 			}
-			if(code == KeyEvent.VK_S) {
+			if (code == KeyEvent.VK_S) {
 				gp.ui.commandNum++;
-				if(gp.ui.commandNum >2) {
+				if (gp.ui.commandNum > 2) {
 					gp.ui.commandNum = 0;
 				}
 				gp.playSE(7);
 			}
 		}
-		if(gp.ui.subState == 1) {
+		if (gp.ui.subState == 1) {
 			npcInventory(code);
-			if(code == KeyEvent.VK_ESCAPE) {
+			if (code == KeyEvent.VK_ESCAPE) {
 				gp.ui.subState = 0;
 				gp.keyH.enterPressed = false;
 				return;
 			}
 		}
-		if(gp.ui.subState == 2) {
+		if (gp.ui.subState == 2) {
 			playerInventory(code);
-			if(code == KeyEvent.VK_ESCAPE) {
+			if (code == KeyEvent.VK_ESCAPE) {
 				gp.ui.subState = 0;
 				gp.keyH.enterPressed = false;
 				return;
 			}
 		}
 	}
-	
+
 	public void cutsceneState(int code) {
-	    if (code == KeyEvent.VK_ENTER) {
-	        enterPressed = true;
-	    }
+		if (code == KeyEvent.VK_ENTER) {
+			enterPressed = true;
+		}
 	}
-	
+
 	public void mapState(int code) {
-		
-		if(code == KeyEvent.VK_M) {
+
+		if (code == KeyEvent.VK_M) {
 			gp.gameState = gp.playState;
 		}
-		
+
 	}
-	
+
 	public void playerInventory(int code) {
-		
 
 		if (code == KeyEvent.VK_W) {
-			if(gp.ui.playerSlotRow != 0) {
+			if (gp.ui.playerSlotRow != 0) {
 				gp.playSE(7);
-				gp.ui.playerSlotRow --;
+				gp.ui.playerSlotRow--;
 			}
 		}
 		if (code == KeyEvent.VK_A) {
-			if(gp.ui.playerSlotCol != 0) {
+			if (gp.ui.playerSlotCol != 0) {
 				gp.playSE(7);
-				gp.ui.playerSlotCol --;
+				gp.ui.playerSlotCol--;
 			}
-			
+
 		}
 		if (code == KeyEvent.VK_S) {
-			if(gp.ui.playerSlotRow != 2) {
+			if (gp.ui.playerSlotRow != 2) {
 				gp.playSE(7);
 				gp.ui.playerSlotRow++;
 			}
 		}
 		if (code == KeyEvent.VK_D) {
-			if(gp.ui.playerSlotCol != 6) {
+			if (gp.ui.playerSlotCol != 6) {
 				gp.playSE(7);
 				gp.ui.playerSlotCol++;
 			}
 		}
 	}
-	
-public void npcInventory(int code) {
-		
+
+	public void npcInventory(int code) {
 
 		if (code == KeyEvent.VK_W) {
-			if(gp.ui.npcSlotRow != 0) {
+			if (gp.ui.npcSlotRow != 0) {
 				gp.playSE(7);
-				gp.ui.npcSlotRow --;
+				gp.ui.npcSlotRow--;
 			}
 		}
 		if (code == KeyEvent.VK_A) {
-			if(gp.ui.npcSlotCol != 0) {
+			if (gp.ui.npcSlotCol != 0) {
 				gp.playSE(7);
-				gp.ui.npcSlotCol --;
+				gp.ui.npcSlotCol--;
 			}
-			
+
 		}
 		if (code == KeyEvent.VK_S) {
-			if(gp.ui.npcSlotRow != 2) {
+			if (gp.ui.npcSlotRow != 2) {
 				gp.playSE(7);
 				gp.ui.npcSlotRow++;
 			}
 		}
 		if (code == KeyEvent.VK_D) {
-			if(gp.ui.npcSlotCol != 6) {
+			if (gp.ui.npcSlotCol != 6) {
 				gp.playSE(7);
 				gp.ui.npcSlotCol++;
 			}
