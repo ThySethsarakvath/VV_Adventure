@@ -26,6 +26,9 @@ import tile_interactive.InteractiveTile;
 public class GamePanel extends JPanel implements Runnable {
 
 	private Random random = new Random();
+
+	// OPTIMIZATION: Cached comparator — avoids creating new anonymous class 60x/sec
+	private static final Comparator<Entity> ENTITY_Y_COMPARATOR = (e1, e2) -> Integer.compare(e1.worldY, e2.worldY);
 	// Screen Panel
 	final int originalTileSize = 16; // 16x 16
 	final int scale = 3;
@@ -198,13 +201,17 @@ public class GamePanel extends JPanel implements Runnable {
 
 	public void startGameThread() {
 		gameThread = new Thread(this);
+		gameThread.setUncaughtExceptionHandler((t, e) -> {
+			System.err.println("Game thread crashed: " + e.getMessage());
+			e.printStackTrace();
+		});
 		gameThread.start();
 	}
 
 	// delta method
 	public void run() {
 
-		double drawInterval = 1000000000 / FPS;
+		double drawInterval = 1000000000.0 / FPS;
 		double delta = 0;
 		long lastTime = System.nanoTime();
 		long currentTime;
@@ -221,15 +228,16 @@ public class GamePanel extends JPanel implements Runnable {
 
 			if (delta >= 1) {
 				update();
-				// repaint();
 				drawToTempScreen();
 				drawToScreen();
-				try {
-					Thread.sleep(1);
-				} catch (InterruptedException e) {
-				}
 				delta--;
 				drawCount++;
+			}
+
+			// Yield CPU to prevent busy-waiting
+			try {
+				Thread.sleep(1);
+			} catch (InterruptedException e) {
 			}
 
 			if (timer >= 1000000000) {
@@ -394,13 +402,9 @@ public class GamePanel extends JPanel implements Runnable {
 			}
 
 			// Sort the entity to check their coordinate
-			Collections.sort(entityList, new Comparator<Entity>() {
-				@Override
-				public int compare(Entity e1, Entity e2) {
-					int result = Integer.compare(e1.worldY, e2.worldY);
-					return result;
-				}
-			});
+			// OPTIMIZATION: use cached comparator instead of creating new anonymous class
+			// every frame
+			Collections.sort(entityList, ENTITY_Y_COMPARATOR);
 
 			for (Entity entity : entityList) {
 				entity.draw(g2);
@@ -429,11 +433,16 @@ public class GamePanel extends JPanel implements Runnable {
 		}
 	}
 
-	public void drawToScreen() {
+	@Override
+	public void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		if (tempScreen != null) {
+			g.drawImage(tempScreen, 0, 0, screenWidth2, screenHeight2, null);
+		}
+	}
 
-		Graphics g = getGraphics();
-		g.drawImage(tempScreen, 0, 0, screenWidth2, screenHeight2, null);
-		g.dispose();
+	public void drawToScreen() {
+		repaint();
 	}
 
 	// for background music

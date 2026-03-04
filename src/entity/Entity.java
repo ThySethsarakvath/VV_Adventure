@@ -20,6 +20,13 @@ public class Entity {
 
 	protected GamePanel gp;
 
+	// OPTIMIZATION: Shared Random instance — avoids creating new Random() every
+	// frame
+	protected static final Random sharedRandom = new Random();
+	// OPTIMIZATION: Shared UtilityTool — avoids creating new instance per setup()
+	// call
+	protected static final UtilityTool sharedUTool = new UtilityTool();
+
 	public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2, upStand, downStand, leftStand,
 			rightStand;
 	public BufferedImage aUp1, aUp2, aDown1, aDown2, aRight1, aRight2, aLeft1, aLeft2, gUp, gDown, gLeft, gRight;
@@ -221,18 +228,18 @@ public class Entity {
 
 		// NPC will face to us during we're talking to each other
 		switch (gp.player.direction) {
-		case "up":
-			direction = "down";
-			break;
-		case "down":
-			direction = "up";
-			break;
-		case "right":
-			direction = "left";
-			break;
-		case "left":
-			direction = "right";
-			break;
+			case "up":
+				direction = "down";
+				break;
+			case "down":
+				direction = "up";
+				break;
+			case "right":
+				direction = "left";
+				break;
+			case "left":
+				direction = "right";
+				break;
 		}
 	}
 
@@ -310,7 +317,7 @@ public class Entity {
 	}
 
 	public void checkShootOrNot(int rate, int shotInterval) {
-		int i = new Random().nextInt(rate);
+		int i = sharedRandom.nextInt(rate);
 		if (i == 0 && pro.alive == false && shotCounter == shotInterval) {
 
 			pro.set(worldX, worldY, direction, true, this);
@@ -329,8 +336,7 @@ public class Entity {
 		actionLockCounter++;
 
 		if (actionLockCounter > interval) {
-			Random rand = new Random();
-			int i = rand.nextInt(100) + 1; // number from 1 to 100
+			int i = sharedRandom.nextInt(100) + 1; // number from 1 to 100
 
 			if (i <= 20) {
 				// Do nothing — keeps current direction and "stands" still
@@ -350,7 +356,7 @@ public class Entity {
 
 	public void checkStartChasingOrNot(Entity target, int distance, int rate) {
 		if (getTileDistance(target) < distance) {
-			int i = new Random().nextInt(rate);
+			int i = sharedRandom.nextInt(rate);
 			if (i == 0) {
 				onPath = true;
 			}
@@ -359,7 +365,7 @@ public class Entity {
 
 	public void checkStopChasingOrNot(Entity target, int distance, int rate) {
 		if (getTileDistance(target) > distance) {
-			int i = new Random().nextInt(rate);
+			int i = sharedRandom.nextInt(rate);
 			if (i == 0) {
 				onPath = false;
 			}
@@ -373,33 +379,33 @@ public class Entity {
 		int yDis = getYdistance(gp.player);
 
 		switch (direction) {
-		case "up":
-			if (gp.player.getCenterY() < getCenterY() && yDis < straight && xDis < horizontal) {
-				targetInRange = true;
-			}
-			break;
-		case "down":
-			if (gp.player.getCenterY() > getCenterY() && yDis < straight && xDis < horizontal) {
-				targetInRange = true;
-			}
-			break;
+			case "up":
+				if (gp.player.getCenterY() < getCenterY() && yDis < straight && xDis < horizontal) {
+					targetInRange = true;
+				}
+				break;
+			case "down":
+				if (gp.player.getCenterY() > getCenterY() && yDis < straight && xDis < horizontal) {
+					targetInRange = true;
+				}
+				break;
 
-		case "left":
-			if (gp.player.getCenterX() < getCenterX() && xDis < straight && yDis < horizontal) {
-				targetInRange = true;
-			}
-			break;
+			case "left":
+				if (gp.player.getCenterX() < getCenterX() && xDis < straight && yDis < horizontal) {
+					targetInRange = true;
+				}
+				break;
 
-		case "right":
-			if (gp.player.getCenterX() > getCenterX() && xDis < straight && yDis < horizontal) {
-				targetInRange = true;
-			}
-			break;
+			case "right":
+				if (gp.player.getCenterX() > getCenterX() && xDis < straight && yDis < horizontal) {
+					targetInRange = true;
+				}
+				break;
 		}
 
 		if (targetInRange == true) {
 			// check if it initiates an attack
-			int i = new Random().nextInt(rate);
+			int i = sharedRandom.nextInt(rate);
 			if (i == 0) {
 				attacking = true;
 				spriteNum = 1;
@@ -439,179 +445,195 @@ public class Entity {
 
 		switch (direction) {
 
-		case "up":
-			oppositeDir = "down";
-			break;
-		case "down":
-			oppositeDir = "up";
-			break;
-		case "left":
-			oppositeDir = "right";
-			break;
-		case "right":
-			oppositeDir = "left";
-			break;
+			case "up":
+				oppositeDir = "down";
+				break;
+			case "down":
+				oppositeDir = "up";
+				break;
+			case "left":
+				oppositeDir = "right";
+				break;
+			case "right":
+				oppositeDir = "left";
+				break;
 		}
 		return oppositeDir;
 	}
 
 	public void attacking() {
-	    if (spriteNum == 2 && !attackSoundPlayed) {
-	        if (this.name != null && this.name.equals("Ice Golem")) {
-	            gp.playSE(23);
-	        } else {
-	            gp.playSE(3);
-	        }
-	        attackSoundPlayed = true;
-	    }
+		if (spriteNum == 2 && !attackSoundPlayed) {
+			if (this.name != null && this.name.equals("Ice Golem")) {
+				gp.playSE(23);
+			} else {
+				gp.playSE(3);
+			}
+			attackSoundPlayed = true;
+		}
 
-	    spriteCounter++;
+		spriteCounter++;
 
-	    if (spriteCounter <= motion1_duration) {
-	        spriteNum = 1;
-	    }
-	    if (spriteCounter > motion1_duration && spriteCounter <= motion2_duration) {
-	        spriteNum = 2;
+		if (spriteCounter <= motion1_duration) {
+			spriteNum = 1;
+		}
+		if (spriteCounter > motion1_duration && spriteCounter <= motion2_duration) {
+			spriteNum = 2;
 
-	        // Save the current WorldX,Y, solidArea
-	        int currentX = worldX;
-	        int currentY = worldY;
-	        int solidAreaWidth = solidArea.width;
-	        int solidAreaHeight = solidArea.height;
+			// Save the current WorldX,Y, solidArea
+			int currentX = worldX;
+			int currentY = worldY;
+			int solidAreaWidth = solidArea.width;
+			int solidAreaHeight = solidArea.height;
 
-	        // Adjust players world X,Y for attack Area
-	        switch (direction) {
-	        case "up":
-	            worldY -= attackArea.height;
-	            break;
-	        case "down":
-	            worldY += attackArea.height; // FIXED: was attackArea.width
-	            break;
-	        case "left":
-	            worldX -= attackArea.width;
-	            break;
-	        case "right":
-	            worldX += attackArea.width; // FIXED: was attackArea.height
-	            break;
-	        }
-	        
-	        // attack area become solid area
-	        solidArea.width = attackArea.width;
-	        solidArea.height = attackArea.height;
+			// Adjust players world X,Y for attack Area
+			switch (direction) {
+				case "up":
+					worldY -= attackArea.height;
+					break;
+				case "down":
+					worldY += attackArea.height; // FIXED: was attackArea.width
+					break;
+				case "left":
+					worldX -= attackArea.width;
+					break;
+				case "right":
+					worldX += attackArea.width; // FIXED: was attackArea.height
+					break;
+			}
 
-	        if (type == type_skeleton || type == type_zombie || type == type_boss) {
-	            if (gp.cChecker.checkPlayer(this) == true) {
-	                damagePlayer(attack);
-	            }
-	        } else {
-	            // Check monster collision with the attack area
-	            int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
-	            gp.player.damageMonster(monsterIndex, this, attack, currentWeapon.knockBackPower);
+			// attack area become solid area
+			solidArea.width = attackArea.width;
+			solidArea.height = attackArea.height;
 
-	            int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
-	            gp.player.damageInteractiveTile(iTileIndex);
+			if (type == type_skeleton || type == type_zombie || type == type_boss) {
+				if (gp.cChecker.checkPlayer(this) == true) {
+					damagePlayer(attack);
+				}
+			} else {
+				// Check monster collision with the attack area
+				int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
+				gp.player.damageMonster(monsterIndex, this, attack, currentWeapon.knockBackPower);
 
-	            int proIndex = gp.cChecker.checkEntity(this, gp.projectile);
-	            gp.player.damageProjectile(proIndex);
-	        }
+				int iTileIndex = gp.cChecker.checkEntity(this, gp.iTile);
+				gp.player.damageInteractiveTile(iTileIndex);
 
-	        worldX = currentX;
-	        worldY = currentY;
-	        solidArea.width = solidAreaWidth;
-	        solidArea.height = solidAreaHeight; // FIXED: was attackArea.height
-	    }
-	    if (spriteCounter > motion2_duration) {
-	        spriteNum = 1;
-	        spriteCounter = 0;
-	        attacking = false;
-	        attackSoundPlayed = false;
-	    }
+				int proIndex = gp.cChecker.checkEntity(this, gp.projectile);
+				gp.player.damageProjectile(proIndex);
+			}
+
+			worldX = currentX;
+			worldY = currentY;
+			solidArea.width = solidAreaWidth;
+			solidArea.height = solidAreaHeight; // FIXED: was attackArea.height
+		}
+		if (spriteCounter > motion2_duration) {
+			spriteNum = 1;
+			spriteCounter = 0;
+			attacking = false;
+			attackSoundPlayed = false;
+		}
 	}
 
 	// In Entity.java - replace the entire update() method with this:
 	public void update() {
-	    if(sleep == false) {
-	        if(knockBack == true) {
-	            // Handle knockback movement
-	            checkCollision();
-	            
-	            if(collisionOn == true) {
-	                // If we hit something during knockback, stop immediately
-	                knockBackCounter = 0;
-	                knockBack = false;
-	                speed = defaultSpeed;
-	                collisionOn = false; // IMPORTANT: Reset collision state
-	            }
-	            else {
-	                // Move during knockback
-	                switch(knockBackDirection) {
-	                    case "up": worldY -= speed; break;
-	                    case "down": worldY += speed; break;
-	                    case "left": worldX -= speed; break;
-	                    case "right": worldX += speed; break;
-	                }
-	            }
-	            
-	            knockBackCounter++;
-	            if(knockBackCounter >= 10) { // Fixed: should be >= not ==
-	                knockBackCounter = 0;
-	                knockBack = false;
-	                speed = defaultSpeed;
-	                collisionOn = false; // Reset collision after knockback
-	            }
-	        }
-	        else if(attacking == true) {
-	            attacking();
-	        }
-	        else {
-	            setAction();
-	            checkCollision();
+		if (sleep == false) {
+			if (knockBack == true) {
+				// Handle knockback movement
+				checkCollision();
 
-	            if (!attacking && !collisionOn && !direction.equals("stand")) {
-	                switch (direction) {
-	                    case "up": worldY -= speed; break;
-	                    case "down": worldY += speed; break;
-	                    case "left": worldX -= speed; break;
-	                    case "right": worldX += speed; break;
-	                }
-	            }
-	            
-	            // Animate only if moving
-	            if (!attacking) {
-	                if (!direction.equals("stand") && !collisionOn) {
-	                    spriteCounter++;
-	                    if (spriteCounter > 10) {
-	                        if (spriteNum == 1) spriteNum = 3;
-	                        else if (spriteNum == 3) spriteNum = 2;
-	                        else if (spriteNum == 2) spriteNum = 1;
-	                        spriteCounter = 0;
-	                    }
-	                } else {
-	                    // Set to standing frame
-	                    spriteNum = 3;
-	                }
-	            }
-	        }
-	        
-	        if (invincible == true) {
-	            invinCounter++;
-	            if (invinCounter > 40) {
-	                invincible = false;
-	                invinCounter = 0;
-	            }
-	        }
-	        if (shotCounter < 30) {
-	            shotCounter++;
-	        }
-	        
-	        if(offBalance == true) {
-	            offBalanceCounter++;
-	            if(offBalanceCounter > 60) {
-	                offBalance = false;
-	                offBalanceCounter = 0;
-	            }
-	        }
-	    }
+				if (collisionOn == true) {
+					// If we hit something during knockback, stop immediately
+					knockBackCounter = 0;
+					knockBack = false;
+					speed = defaultSpeed;
+					collisionOn = false; // IMPORTANT: Reset collision state
+				} else {
+					// Move during knockback
+					switch (knockBackDirection) {
+						case "up":
+							worldY -= speed;
+							break;
+						case "down":
+							worldY += speed;
+							break;
+						case "left":
+							worldX -= speed;
+							break;
+						case "right":
+							worldX += speed;
+							break;
+					}
+				}
+
+				knockBackCounter++;
+				if (knockBackCounter >= 10) { // Fixed: should be >= not ==
+					knockBackCounter = 0;
+					knockBack = false;
+					speed = defaultSpeed;
+					collisionOn = false; // Reset collision after knockback
+				}
+			} else if (attacking == true) {
+				attacking();
+			} else {
+				setAction();
+				checkCollision();
+
+				if (!attacking && !collisionOn && !direction.equals("stand")) {
+					switch (direction) {
+						case "up":
+							worldY -= speed;
+							break;
+						case "down":
+							worldY += speed;
+							break;
+						case "left":
+							worldX -= speed;
+							break;
+						case "right":
+							worldX += speed;
+							break;
+					}
+				}
+
+				// Animate only if moving
+				if (!attacking) {
+					if (!direction.equals("stand") && !collisionOn) {
+						spriteCounter++;
+						if (spriteCounter > 10) {
+							if (spriteNum == 1)
+								spriteNum = 3;
+							else if (spriteNum == 3)
+								spriteNum = 2;
+							else if (spriteNum == 2)
+								spriteNum = 1;
+							spriteCounter = 0;
+						}
+					} else {
+						// Set to standing frame
+						spriteNum = 3;
+					}
+				}
+			}
+
+			if (invincible == true) {
+				invinCounter++;
+				if (invinCounter > 40) {
+					invincible = false;
+					invinCounter = 0;
+				}
+			}
+			if (shotCounter < 30) {
+				shotCounter++;
+			}
+
+			if (offBalance == true) {
+				offBalanceCounter++;
+				if (offBalanceCounter > 60) {
+					offBalance = false;
+					offBalanceCounter = 0;
+				}
+			}
+		}
 	}
 
 	public void damagePlayer(int attack) {
@@ -671,151 +693,154 @@ public class Entity {
 	}
 
 	public void draw(Graphics2D g2) {
-	    if (!alive)
-	        return;
+		if (!alive)
+			return;
 
-	    BufferedImage image = null;
+		BufferedImage image = null;
 
-	    if (inCamera() == true) {
+		if (inCamera() == true) {
 
-	        int tempScreenX = getScreenX();
-	        int tempScreenY = getScreenY();
+			int tempScreenX = getScreenX();
+			int tempScreenY = getScreenY();
 
-	        switch (direction) {
-	        case "up":
-	            if (attacking == false) {
-	                if (spriteNum == 1) {
-	                    image = up1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = up2;
-	                }
-	                if (spriteNum == 3) {
-	                    image = upStand;
-	                }
-	            }
-	            if (attacking == true) {
-	                // For large entities like Ice Golem, adjust positioning based on entity size
-	                if (name != null && name.equals("Ice Golem")) {
-	                    // Ice Golem is 5x5 tiles, so we need different positioning
-	                	tempScreenY = getScreenY() - (aUp1.getHeight() - gp.tileSize) / 2; // Adjust for attack sprite height difference
-	                } else {
-	                    // Normal entities (1x1 tile)
-	                    tempScreenY = getScreenY() - (aUp1.getHeight() - gp.tileSize) / 2;
-	                }
-	                if (spriteNum == 1) {
-	                    image = aUp1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = aUp2;
-	                }
-	            }
-	            break;
-	        case "down":
-	            if (attacking == false) {
-	                if (spriteNum == 1) {
-	                    image = down1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = down2;
-	                }
-	                if (spriteNum == 3) {
-	                    image = downStand;
-	                }
-	            }
-	            if (attacking == true) {
-	                // For Ice Golem, keep the Y position the same since attack sprite extends downward
-	                if (name != null && name.equals("Ice Golem")) {
-	                    // No Y adjustment needed for downward attack
-	                    tempScreenY = getScreenY();
-	                } else {
-	                    // Normal entities
-	                    tempScreenY = getScreenY() - (aDown1.getHeight() - gp.tileSize) / 2;
-	                }
-	                if (spriteNum == 1) {
-	                    image = aDown1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = aDown2;
-	                }
-	            }
-	            break;
-	        case "left":
-	            if (attacking == false) {
-	                if (spriteNum == 1) {
-	                    image = left1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = left2;
-	                }
-	                if (spriteNum == 3) {
-	                    image = leftStand;
-	                }
-	            }
-	            if (attacking == true) {
-	                // For Ice Golem, adjust X positioning
-	                if (name != null && name.equals("Ice Golem")) {
-	                    // Ice Golem is 5x5 tiles, attack sprite extends leftward
-	                    tempScreenX = getScreenX() - gp.tileSize * 5; // Adjust for 5-tile width attack sprite
-	                } else {
-	                    // Normal entities
-	                    tempScreenX = getScreenX() - (aLeft1.getWidth() - gp.tileSize) / 2;
-	                }
-	                if (spriteNum == 1) {
-	                    image = aLeft1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = aLeft2;
-	                }
-	            }
-	            break;
-	        case "right":
-	            if (attacking == false) {
-	                if (spriteNum == 1) {
-	                    image = right1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = right2;
-	                }
-	                if (spriteNum == 3) {
-	                    image = rightStand;
-	                }
-	            }
-	            if (attacking == true) {
-	                // For Ice Golem, keep X position the same since attack sprite extends rightward
-	                if (name != null && name.equals("Ice Golem")) {
-	                    // No X adjustment needed for rightward attack
-	                    tempScreenX = getScreenX();
-	                } else {
-	                    // Normal entities
-	                    tempScreenX = getScreenX() - (aRight1.getWidth() - gp.tileSize) / 2;
-	                }
-	                if (spriteNum == 1) {
-	                    image = aRight1;
-	                }
-	                if (spriteNum == 2) {
-	                    image = aRight2;
-	                }
-	            }
-	            break;
-	        }
+			switch (direction) {
+				case "up":
+					if (attacking == false) {
+						if (spriteNum == 1) {
+							image = up1;
+						}
+						if (spriteNum == 2) {
+							image = up2;
+						}
+						if (spriteNum == 3) {
+							image = upStand;
+						}
+					}
+					if (attacking == true) {
+						// For large entities like Ice Golem, adjust positioning based on entity size
+						if (name != null && name.equals("Ice Golem")) {
+							// Ice Golem is 5x5 tiles, so we need different positioning
+							tempScreenY = getScreenY() - (aUp1.getHeight() - gp.tileSize) / 2; // Adjust for attack
+																								// sprite height
+																								// difference
+						} else {
+							// Normal entities (1x1 tile)
+							tempScreenY = getScreenY() - (aUp1.getHeight() - gp.tileSize) / 2;
+						}
+						if (spriteNum == 1) {
+							image = aUp1;
+						}
+						if (spriteNum == 2) {
+							image = aUp2;
+						}
+					}
+					break;
+				case "down":
+					if (attacking == false) {
+						if (spriteNum == 1) {
+							image = down1;
+						}
+						if (spriteNum == 2) {
+							image = down2;
+						}
+						if (spriteNum == 3) {
+							image = downStand;
+						}
+					}
+					if (attacking == true) {
+						// For Ice Golem, keep the Y position the same since attack sprite extends
+						// downward
+						if (name != null && name.equals("Ice Golem")) {
+							// No Y adjustment needed for downward attack
+							tempScreenY = getScreenY();
+						} else {
+							// Normal entities
+							tempScreenY = getScreenY() - (aDown1.getHeight() - gp.tileSize) / 2;
+						}
+						if (spriteNum == 1) {
+							image = aDown1;
+						}
+						if (spriteNum == 2) {
+							image = aDown2;
+						}
+					}
+					break;
+				case "left":
+					if (attacking == false) {
+						if (spriteNum == 1) {
+							image = left1;
+						}
+						if (spriteNum == 2) {
+							image = left2;
+						}
+						if (spriteNum == 3) {
+							image = leftStand;
+						}
+					}
+					if (attacking == true) {
+						// For Ice Golem, adjust X positioning
+						if (name != null && name.equals("Ice Golem")) {
+							// Ice Golem is 5x5 tiles, attack sprite extends leftward
+							tempScreenX = getScreenX() - gp.tileSize * 5; // Adjust for 5-tile width attack sprite
+						} else {
+							// Normal entities
+							tempScreenX = getScreenX() - (aLeft1.getWidth() - gp.tileSize) / 2;
+						}
+						if (spriteNum == 1) {
+							image = aLeft1;
+						}
+						if (spriteNum == 2) {
+							image = aLeft2;
+						}
+					}
+					break;
+				case "right":
+					if (attacking == false) {
+						if (spriteNum == 1) {
+							image = right1;
+						}
+						if (spriteNum == 2) {
+							image = right2;
+						}
+						if (spriteNum == 3) {
+							image = rightStand;
+						}
+					}
+					if (attacking == true) {
+						// For Ice Golem, keep X position the same since attack sprite extends rightward
+						if (name != null && name.equals("Ice Golem")) {
+							// No X adjustment needed for rightward attack
+							tempScreenX = getScreenX();
+						} else {
+							// Normal entities
+							tempScreenX = getScreenX() - (aRight1.getWidth() - gp.tileSize) / 2;
+						}
+						if (spriteNum == 1) {
+							image = aRight1;
+						}
+						if (spriteNum == 2) {
+							image = aRight2;
+						}
+					}
+					break;
+			}
 
-	        // Image transparent when receive damage
-	        if (invincible == true) {
-	            hpBarOn = true;
-	            hpBarCounter = 0;
-	            changeAlpha(g2, 0.5f);
-	        }
+			// Image transparent when receive damage
+			if (invincible == true) {
+				hpBarOn = true;
+				hpBarCounter = 0;
+				changeAlpha(g2, 0.5f);
+			}
 
-	        if (die == true) {
-	            deadAnimation(g2);
-	        }
+			if (die == true) {
+				deadAnimation(g2);
+			}
 
-	        g2.drawImage(image, tempScreenX, tempScreenY, null);
+			g2.drawImage(image, tempScreenX, tempScreenY, null);
 
-	        // Reset Alpha
-	        changeAlpha(g2, 1f);
-	    }
+			// Reset Alpha
+			changeAlpha(g2, 1f);
+		}
 	}
 
 	public void deadAnimation(Graphics2D g2) {
@@ -858,12 +883,11 @@ public class Entity {
 
 	public BufferedImage setup(String imagePath, int width, int height) {
 
-		UtilityTool uTool = new UtilityTool();
 		BufferedImage image = null;
 
 		try {
 			image = ImageIO.read(getClass().getResourceAsStream(imagePath + ".png"));
-			image = uTool.scaleImage(image, width, height);
+			image = sharedUTool.scaleImage(image, width, height);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -872,6 +896,16 @@ public class Entity {
 	}
 
 	public void searchPath(int goalCol, int goalRow) {
+		// OPTIMIZATION: Throttle pathfinding \u2014 don't recalculate A* every frame.
+		// pathRecalcCounter counts up; only recalculates when it reaches the interval.
+		pathRecalcCounter++;
+		if (pathRecalcCounter < PATH_RECALC_INTERVAL && !gp.pFinder.pathList.isEmpty()) {
+			// Use existing path \u2014 just follow it
+			followPath();
+			return;
+		}
+		pathRecalcCounter = 0;
+
 		int startCol = (worldX + solidArea.x) / gp.tileSize;
 		int startRow = (worldY + solidArea.y) / gp.tileSize;
 
@@ -981,18 +1015,18 @@ public class Entity {
 		int nextWorldY = user.getTopY();
 
 		switch (user.direction) {
-		case "up":
-			nextWorldY = user.getTopY() - 1;
-			break;
-		case "down":
-			nextWorldY = user.getBottomY() + 1;
-			break;
-		case "left":
-			nextWorldX = user.getLeftX() - 1;
-			break;
-		case "right":
-			nextWorldX = user.getRightX() + 1;
-			break;
+			case "up":
+				nextWorldY = user.getTopY() - 1;
+				break;
+			case "down":
+				nextWorldY = user.getBottomY() + 1;
+				break;
+			case "left":
+				nextWorldX = user.getLeftX() - 1;
+				break;
+			case "right":
+				nextWorldX = user.getRightX() + 1;
+				break;
 		}
 
 		int col = nextWorldX / gp.tileSize;
@@ -1019,9 +1053,9 @@ public class Entity {
 			gp.pFinder.clearPath();
 		}
 	}
-	
+
 	public boolean isValidPosition(int col, int row) {
-	    return col >= 0 && col < gp.maxWorldCol && row >= 0 && row < gp.maxWorldRow;
+		return col >= 0 && col < gp.maxWorldCol && row >= 0 && row < gp.maxWorldRow;
 	}
 
 }

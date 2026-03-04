@@ -96,8 +96,7 @@ public class Skeleton extends Entity {
                 onPath = false;
                 attacking = false;
                 lockedDirection = false;
-            }
-            else if (tileDist <= 7) {
+            } else if (tileDist <= 7) {
                 onPath = false;
                 if (gp.pFinder.pathList != null) {
                     gp.pFinder.pathList.clear();
@@ -106,12 +105,17 @@ public class Skeleton extends Entity {
                 if (!lockedDirection) {
                     double angle = Math.atan2(yDist, xDist);
                     double degrees = Math.toDegrees(angle);
-                    if (degrees < 0) degrees += 360;
+                    if (degrees < 0)
+                        degrees += 360;
 
-                    if (degrees >= 45 && degrees < 135) direction = "down";
-                    else if (degrees >= 135 && degrees < 225) direction = "left";
-                    else if (degrees >= 225 && degrees < 315) direction = "up";
-                    else direction = "right";
+                    if (degrees >= 45 && degrees < 135)
+                        direction = "down";
+                    else if (degrees >= 135 && degrees < 225)
+                        direction = "left";
+                    else if (degrees >= 225 && degrees < 315)
+                        direction = "up";
+                    else
+                        direction = "right";
 
                     lockedDirection = true;
                 }
@@ -121,8 +125,7 @@ public class Skeleton extends Entity {
                     spriteNum = 1;
                     spriteCounter = 0;
                 }
-            }
-            else {
+            } else {
                 onPath = true;
                 lockedDirection = false;
             }
@@ -135,15 +138,14 @@ public class Skeleton extends Entity {
         // Simple 2-frame attack animation
         if (spriteCounter <= 20) {
             spriteNum = 1; // Draw bow
-        } 
-        else if (spriteCounter <= 35) {
+        } else if (spriteCounter <= 35) {
             spriteNum = 2; // Release arrow
-            
+
             if (spriteCounter == 21 && !pro.alive && shotCounter >= 30) {
                 // Calculate position in front of the skeleton based on direction
                 int arrowX = worldX;
                 int arrowY = worldY;
-                
+
                 switch (direction) {
                     case "up":
                         arrowY = worldY - gp.tileSize;
@@ -158,13 +160,13 @@ public class Skeleton extends Entity {
                         arrowX = worldX + gp.tileSize;
                         break;
                 }
-                
+
                 // Center the arrow on the tile
                 arrowX += (gp.tileSize - pro.up1.getWidth()) / 2;
                 arrowY += (gp.tileSize - pro.up1.getHeight()) / 2;
-                
+
                 pro.set(arrowX, arrowY, direction, true, this);
-                
+
                 // Add to projectile array
                 for (int i = 0; i < gp.projectile[gp.currentMap].length; i++) {
                     if (gp.projectile[gp.currentMap][i] == null) {
@@ -172,12 +174,11 @@ public class Skeleton extends Entity {
                         break;
                     }
                 }
-                
+
                 shotCounter = 0;
                 gp.playSE(11);
             }
-        }
-        else {
+        } else {
             // End attack
             attacking = false;
             spriteNum = 3; // Standing frame
@@ -195,7 +196,7 @@ public class Skeleton extends Entity {
         if (onPath) {
             int goalCol = (gp.player.worldX + gp.player.solidArea.x) / gp.tileSize;
             int goalRow = (gp.player.worldY + gp.player.solidArea.y) / gp.tileSize;
-            
+
             // Only search path if coordinates are valid
             if (goalCol >= 0 && goalCol < gp.maxWorldCol && goalRow >= 0 && goalRow < gp.maxWorldRow) {
                 searchPath(goalCol, goalRow);
@@ -208,13 +209,13 @@ public class Skeleton extends Entity {
     public void damageReaction() {
         actionLockCounter = 0;
         onPath = true;
-        
+
         // Clear any existing path to force recalculation
         if (gp.pFinder.pathList != null) {
             gp.pFinder.pathList.clear();
         }
     }
-    
+
     // Override to handle knockback properly
     @Override
     public void setKnockBack(Entity target, Entity attacker, int knockBackPower) {
@@ -227,9 +228,9 @@ public class Skeleton extends Entity {
         attacking = false; // Stop attacking during knockback
         lockedDirection = false;
     }
-    
+
     public void checkDrop() {
-        int i = new Random().nextInt(100) + 1; // Generates 1 to 100
+        int i = sharedRandom.nextInt(100) + 1; // Generates 1 to 100
 
         if (i <= 75) {
             dropItem(new OBJ_Emerald(gp)); // 75% chance

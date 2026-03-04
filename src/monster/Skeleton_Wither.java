@@ -26,7 +26,7 @@ public class Skeleton_Wither extends Entity {
 		attack = 5;
 		knockBackPower = 5;
 
-		solidArea.x = 8; // X-offset 
+		solidArea.x = 8; // X-offset
 		solidArea.y = 16; // Y-offset
 		solidArea.width = 32; // Hitbox width
 		solidArea.height = 32; // Hitbox height
@@ -37,6 +37,10 @@ public class Skeleton_Wither extends Entity {
 		attackArea.height = 48;
 		motion1_duration = 40;
 		motion2_duration = 85;
+
+		// OPTIMIZATION: Recalculate path every 30 frames instead of every frame
+		PATH_RECALC_INTERVAL = 30;
+
 		getImage();
 		getAttackImage();
 	}
@@ -108,13 +112,13 @@ public class Skeleton_Wither extends Entity {
 	}
 
 	public void checkDrop() {
-	    int i = new Random().nextInt(2); // Generates 0 or 1
+		int i = sharedRandom.nextInt(2); // Generates 0 or 1
 
-	    if (i == 0) {
-	        dropItem(new OBJ_Emerald(gp)); // 50% chance
-	    } else {
-	        dropItem(new OBJ_Firecharge(gp)); // 50% chance
-	    }
+		if (i == 0) {
+			dropItem(new OBJ_Emerald(gp)); // 50% chance
+		} else {
+			dropItem(new OBJ_Firecharge(gp)); // 50% chance
+		}
 	}
 
 }

@@ -51,6 +51,10 @@ public class Sound {
 
     public void setFile(int i) {
         try {
+            if (soundURL[i] == null) {
+                throw new IllegalArgumentException("Sound file URL is null for index: " + i);
+            }
+
             currentTrackPath = soundURL[i].toString(); // Save path for resume
             audioStream = AudioSystem.getAudioInputStream(soundURL[i]);
             clip = AudioSystem.getClip();
@@ -59,14 +63,21 @@ public class Sound {
             fc = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
             checkVolume();
 
+        } catch (UnsupportedAudioFileException e) {
+            System.err.println("Unsupported audio format for file: " + soundURL[i]);
+            e.printStackTrace();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     public void play() {
-        clip.setFramePosition(0);
-        clip.start();
+        if (clip != null) {
+            clip.setFramePosition(0);
+            clip.start();
+        } else {
+            System.err.println("Clip is null. Cannot play audio.");
+        }
     }
 
     public void loop() {
@@ -74,13 +85,19 @@ public class Sound {
     }
 
     public void stop() {
-        clip.stop();
+        if (clip != null) {
+            clip.stop();
+        } else {
+            System.err.println("Clip is null. Cannot stop audio.");
+        }
     }
 
     public void pause() {
         if (clip != null && clip.isRunning()) {
             currentFrame = clip.getMicrosecondPosition();
             clip.stop();
+        } else {
+            System.err.println("Clip is null or not running. Cannot pause audio.");
         }
     }
 
